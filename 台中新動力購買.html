@@ -259,9 +259,9 @@
     .feature-card .num { color: var(--gold); font-size: .72rem; font-weight: 1000; letter-spacing: .15em; }
     .feature-card h3 { margin: 15px 0 9px; font-size: 1.08rem; }
     .feature-card p { margin: 0; color: var(--muted); font-size: .86rem; }
-    .road-card { min-height: 510px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(155deg, #1c242e 0%, #090c10 72%); box-shadow: var(--shadow); }
-    .road-card::before { content: ""; position: absolute; width: 85%; height: 170%; left: 8%; top: -35%; background: linear-gradient(90deg, transparent 0 47%, rgba(255,255,255,.16) 48% 49%, transparent 50%); transform: perspective(400px) rotateX(55deg); }
-    .road-card::after { content: ""; position: absolute; width: 100%; height: 75%; left: 0; bottom: 0; background: conic-gradient(from 210deg at 50% 95%, transparent 0 20%, rgba(255, 204, 93, .07) 24%, rgba(255, 235, 189, .36) 31%, rgba(255, 204, 93, .05) 37%, transparent 42%); filter: blur(2px); }
+    .road-card { min-height: 0; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 30px; background: #090c10 url("https://live.staticflickr.com/65535/55392478757_54f04dfdd7_b.jpg") center / contain no-repeat; box-shadow: var(--shadow); }
+    .road-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(4, 7, 10, .16), rgba(4, 7, 10, .72)); }
+    .road-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 7, 10, .72), transparent 58%); }
     .road-copy { position: absolute; inset: 30px; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; }
     .road-kicker { align-self: flex-start; padding: 7px 11px; color: #d4d9df; border: 1px solid var(--line); border-radius: 99px; background: rgba(0, 0, 0, .25); font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
     .road-copy blockquote { max-width: 430px; margin: 0; font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 900; line-height: 1.25; letter-spacing: -.035em; }
@@ -310,6 +310,13 @@
     .video-slide { min-width: 100%; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, .55fr); background: linear-gradient(140deg, #080b0f, #151b22); }
     .video-frame { aspect-ratio: 16 / 9; position: relative; background: #000; }
     .video-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .video-fallback { width: 100%; height: 100%; display: block; position: relative; overflow: hidden; background: #000; }
+    .video-fallback img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: .82; transition: transform .35s ease, opacity .35s ease; }
+    .video-fallback::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.38)); }
+    .video-fallback:hover img { transform: scale(1.025); opacity: .94; }
+    .video-play { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; }
+    .video-play span { width: 78px; height: 78px; display: grid; place-items: center; padding-left: 5px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(255, 0, 0, .88); box-shadow: 0 15px 45px rgba(0,0,0,.45); font-size: 1.7rem; transition: transform .25s ease, background .25s ease; }
+    .video-fallback:hover .video-play span { transform: scale(1.08); background: #ff0000; }
     .video-copy { padding: 34px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); }
     .video-count { color: var(--gold); font-size: .75rem; font-weight: 1000; letter-spacing: .16em; }
     .video-copy h3 { margin: 17px 0 12px; font-size: clamp(1.35rem, 2.5vw, 2rem); }
@@ -589,7 +596,7 @@
       .trust-item, .trust-item:first-child { padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .trust-item:last-child { border-bottom: 0; }
       .feature-list, .field-row, .scenario-grid, .product-grid, .social-grid { grid-template-columns: 1fr; }
-      .road-card { min-height: 410px; }
+      .road-card { min-height: 0; aspect-ratio: 16 / 9; }
       .product-card:last-child { grid-column: auto; max-width: none; }
       .video-viewport { border-radius: 20px; }
       .video-copy { padding: 24px 20px; }
@@ -690,7 +697,7 @@
           <div class="feature-list">
             <article class="feature-card"><span class="num">01 / 光型</span><h3>照明範圍更清楚</h3><p>合適的燈具搭配與安裝角度，能讓駕駛更容易辨識路面與標線。</p></article>
             <article class="feature-card"><span class="num">02 / 色溫</span><h3>純正白光視覺俐落</h3><p>不同色溫各有特性，可依日常通勤、長途與天候需求選擇。</p></article>
-            <article class="feature-card"><span class="num">03 / 散熱</span><h3>穩定比瞬間亮更重要</h3><p>散熱條件會影響長時間使用表現，購買前應一併確認燈具空間。</p></article>
+            <article class="feature-card"><span class="num">03 / 散熱</span><h3>穩定 X 性能</h3><p>好的散熱技術，才有好的效能。</p></article>
             <article class="feature-card"><span class="num">04 / 相容</span><h3>先確認，再購買</h3><p>同車系仍可能使用不同燈座，可先查看車主手冊或原車燈泡標示。</p></article>
           </div>
         </div>
@@ -720,7 +727,7 @@
           <div class="video-viewport">
             <div class="video-track" id="videoTrack">
               <article class="video-slide">
-                <div class="video-frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/IETMSZy4yqo?rel=0&amp;enablejsapi=1" title="選擇台中新動力，重新定義您對 LED 亮度的認知" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="video-frame"><a class="video-fallback" href="https://www.youtube.com/watch?v=IETMSZy4yqo" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 開啟：選擇台中新動力，重新定義您對 LED 亮度的認知"><img loading="lazy" src="https://i.ytimg.com/vi/IETMSZy4yqo/hqdefault.jpg" alt="選擇台中新動力，重新定義您對 LED 亮度的認知影片縮圖"><span class="video-play" aria-hidden="true"><span>▶</span></span></a></div>
                 <div class="video-copy"><span class="video-count">VIDEO 01 / 03</span><h3>選擇台中新動力，重新定義您對 LED 亮度的認知</h3><p>從實際畫面感受 LED 大燈的道路照明表現。</p><a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=IETMSZy4yqo" target="_blank" rel="noopener">在 YouTube 觀看</a></div>
               </article>
               <article class="video-slide">
@@ -746,8 +753,8 @@
         <div class="purchase-info reveal">
           <div><span class="eyebrow">Choose The Exact Fit</span><h2>每個組合，都前往正確的付款頁。</h2><p>每一種燈款方案、燈泡規格與保固年限，都能設定自己的金額與藍新金流網址。顧客選擇完成後，系統只會開啟該組合對應的專屬付款頁。</p></div>
           <div class="purchase-steps">
-            <div class="purchase-step"><span class="step-num">1</span><span><strong>選擇燈款方案</strong><small>都會、遠行或極致光型</small></span></div>
-            <div class="purchase-step"><span class="step-num">2</span><span><strong>選擇燈泡規格</strong><small>H1、H4、H7、H11 等常見燈座</small></span></div>
+            <div class="purchase-step"><span class="step-num">1</span><span><strong>選擇燈款方案</strong><small>180W | 250W</small></span></div>
+            <div class="purchase-step"><span class="step-num">2</span><span><strong>選擇燈泡規格</strong><small>H1、H4、H7、H11、9005、9006、9012等常見燈座</small></span></div>
             <div class="purchase-step"><span class="step-num">3</span><span><strong>選擇保固方案</strong><small>2 年保固或 3 年保固</small></span></div>
             <div class="purchase-step"><span class="step-num">4</span><span><strong>確認專屬金額</strong><small>前往這個組合對應的藍新付款頁</small></span></div>
           </div>
@@ -787,7 +794,7 @@
           </section>
 
           <button class="btn btn-primary btn-wide" id="buyButton" type="submit" style="margin-top:20px" disabled>請完成規格與保固選擇</button>
-          <p class="panel-note">每個「燈款 × 燈泡規格 × 保固方案」都使用自己的藍新付款網址，避免選錯商品或金額。</p>
+          <p class="panel-note">每個「燈款 × 燈泡規格 × 保固方案」都有專屬的網址。</p>
         </form>
       </div>
     </section>
@@ -940,7 +947,7 @@
       },
       {
         id: "touring",
-        name: "✅K7S-PLUS【升級有感】",
+        name: "✅K7S-PLUS 180W【升級有感】",
         label: "PRO+ / 180W",
         originalPrice: 2198,
         price: 2048,
@@ -953,7 +960,7 @@
       },
       {
         id: "pro",
-        name: "💪K7-ULTRA【旗艦 巔峰之作】",
+        name: "💪K7-ULTRA 250W【旗艦 巔峰之作】",
         label: "ULTRA / 250W",
         originalPrice: 3198,
         price: 2998,
